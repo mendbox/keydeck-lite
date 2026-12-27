@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "keydeck"
+version = "0.1.0"
+name = "Mendbox KeyDeck - Shape Key Folders & Search"
+tagline = "Folders, search and ticks for a long shape key list"
+maintainer = "Mendbox Studio <support@mendboxstudio.com>"
+type = "add-on"
+blender_version_min = "4.5.0"
+website = "https://mendboxstudio.com/addons/keydeck"
+license = ["SPDX:GPL-3.0-or-later"]
+tags = ["Animation", "Mesh", "Rigging"]
