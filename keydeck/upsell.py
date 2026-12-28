@@ -7,7 +7,7 @@ from bpy.props import StringProperty
 from bpy.types import Operator
 
 STORE_URL = "https://superhivemarket.com/products/keydeck"
-COUPON = "KDLITE50"   # at release: create it on Superhive (KeyDeck Pro only, no use limit, expires February 2)
+COUPON = "KDLITE50"   # at release: create it on Superhive (paid KeyDeck only, no use limit, expires February 2)
 OFFER_ENDS = datetime.date(2027, 2, 1)            # the offer hides itself from this day on
 
 
@@ -16,7 +16,7 @@ def offer_open(today=None):
 
 
 def popup_lines(feature, today=None):
-    lines = [f"{feature} is in KeyDeck Pro."] if feature else ["Get KeyDeck Pro."]
+    lines = [f"{feature} is in the full KeyDeck."] if feature else ["Get the full KeyDeck."]
     if offer_open(today):
         lines.append("50% off on Superhive through January 31, 2027.")
         lines.append(f"Coupon code: {COUPON}")
@@ -40,7 +40,7 @@ class KEYDECK_OT_copy_coupon(Operator):
 class KEYDECK_OT_full_only(Operator):
     bl_idname = "keydeck.full_only"
     bl_label = "Full Version Feature"
-    bl_description = "This feature is in KeyDeck Pro"
+    bl_description = "This feature is in the full KeyDeck"
     bl_options = {"INTERNAL"}
 
     feature: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
@@ -57,7 +57,7 @@ class KEYDECK_OT_full_only(Operator):
         col.separator()
         if offer_open():
             col.operator(KEYDECK_OT_copy_coupon.bl_idname, icon="COPYDOWN")
-        col.operator("wm.url_open", text="Get KeyDeck Pro on Superhive", icon="URL").url = STORE_URL
+        col.operator("wm.url_open", text="Get KeyDeck on Superhive", icon="URL").url = STORE_URL
 
     def execute(self, context):
         return {"FINISHED"}

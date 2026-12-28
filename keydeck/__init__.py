@@ -7,18 +7,18 @@ import bpy
 from . import data, feedback, ops
 
 try:
-    from . import pro
+    from . import full
 except ImportError as e:
-    if os.path.exists(os.path.join(os.path.dirname(__file__), "pro.py")):
+    if os.path.exists(os.path.join(os.path.dirname(__file__), "full.py")):
         raise  # a real error in the paid edition must not look like the free one
-    pro = None
+    full = None
 
-if pro is None and os.path.exists(os.path.join(os.path.dirname(__file__), "upsell.py")):
+if full is None and os.path.exists(os.path.join(os.path.dirname(__file__), "upsell.py")):
     from . import upsell
 else:
     upsell = None  # paid edition, or the free zip for stores that forbid advertising
 
-PRO_FEATURES = (
+FULL_FEATURES = (
     ("rename", "Batch Rename", "Rename many keys at once, with VRChat presets", "SORTALPHA"),
     ("mirror", "Mirror Left/Right", "Make the other side of a key", "MOD_MIRROR"),
     ("split", "Split into L and R", "Cut one key into a left and a right key", "MOD_EDGESPLIT"),
@@ -91,7 +91,7 @@ class KEYDECK_PT_panel(bpy.types.Panel):
             layout.label(text="This mesh has no shape keys yet" if source
                          else "Select a mesh with shape keys", icon="INFO")
             if target:
-                pro_buttons(layout, PRO_FEATURES[-1:])  # copy keys onto this mesh
+                full_buttons(layout, FULL_FEATURES[-1:])  # copy keys onto this mesh
             return
         deck = key.keydeck
         row = layout.row(align=True)
@@ -112,14 +112,14 @@ class KEYDECK_PT_panel(bpy.types.Panel):
         text = f"{len(names)} ticked" + (f" ({hidden} hidden by the filter)" if hidden else "")
         layout.label(text=text if names else "Nothing ticked: actions use the active key")
         layout.menu("KEYDECK_MT_move", icon="FILE_FOLDER")
-        pro_buttons(layout, PRO_FEATURES)
+        full_buttons(layout, FULL_FEATURES)
 
 
-def pro_buttons(layout, features):
-    if pro is None:
+def full_buttons(layout, features):
+    if full is None:
         if upsell is None:
             return
-        upsell.draw_locked(layout, "KeyDeck Pro", "LOCKED", [text for _op, text, _about, _icon in features])
+        upsell.draw_locked(layout, "Full version of KeyDeck", "LOCKED", [text for _op, text, _about, _icon in features])
         upsell.draw_full(layout)
         return
     col = layout.column(align=True)
@@ -127,13 +127,13 @@ def pro_buttons(layout, features):
         col.operator(f"keydeck.{op}", text=text, icon=icon)
 
 
-classes = data.classes + ops.classes + (pro.classes if pro else upsell.classes if upsell else ()) + (
+classes = data.classes + ops.classes + (full.classes if full else upsell.classes if upsell else ()) + (
     KEYDECK_UL_keys, KEYDECK_MT_view, KEYDECK_MT_move, KEYDECK_PT_panel)
 
 
 def register():
     if hasattr(bpy.types, "KEYDECK_PT_panel"):
-        raise RuntimeError("KeyDeck and KeyDeck Pro cannot both be enabled. Disable one of them")
+        raise RuntimeError("KeyDeck and KeyDeck Lite cannot both be enabled. Disable one of them")
     done = []
     try:
         for c in classes:

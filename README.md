@@ -1,19 +1,21 @@
-# Mendbox KeyDeck - Free Shape Key Folders & Search for Blender
+# Mendbox KeyDeck Lite - Free Shape Key Folders & Search for Blender
 
 ![KeyDeck cover](docs/cover.jpg)
 
-[Video: how to use KeyDeck](https://youtu.be/IiZaur4JAPE) - [Trailer](https://youtu.be/rq46A5rN_Y4) (both show KeyDeck Pro too)
+[Video: how to use KeyDeck](https://youtu.be/E9ftf9j7qEM) - [Trailer](https://youtu.be/46vbt6j1EpA) (they show the full KeyDeck too)
 
-[Download the latest release](https://github.com/mendbox/keydeck-free/releases/latest)
+[Download the latest release](https://github.com/mendbox/keydeck-lite/releases/latest)
 
-> **Full version: [KeyDeck Pro on Superhive](https://superhivemarket.com/products/keydeck)** adds batch rename, mirror, left/right split and transfer. [About both editions](https://mendboxstudio.com/addons/keydeck)
+> **Full version: [KeyDeck on Superhive](https://superhivemarket.com/products/keydeck)** adds batch rename, mirror, left/right split and transfer. [About both editions](https://mendboxstudio.com/addons/keydeck)
 
 ## Install
 1. Download the zip from Releases. Do not unzip it.
 2. Blender: **Edit > Preferences > Get Extensions**, arrow menu, **Install from Disk**.
 3. In the 3D viewport press N and open the **KeyDeck** tab.
 
-Free and open source (GPL-3.0-or-later). No key limit, no time limit, no account.
+If you have version 0.1.0 (it was named KeyDeck), remove it before you install KeyDeck Lite.
+
+KeyDeck Lite is free and open source (GPL-3.0-or-later). No key limit, no time limit, no account.
 
 ### A long shape key list, sorted into folders
 Sort keys into folders, search by name, tick many keys and act on all of them.
@@ -26,12 +28,12 @@ avatars, the words after it decide.
 
 ![Folders from names](docs/2-auto-folders.gif)
 
-The GIFs above were recorded in KeyDeck Pro. In the free panel the Pro buttons are locked:
+The GIFs above were recorded in the full KeyDeck. In the Lite panel its buttons are locked:
 
-![The free panel](docs/7-free-panel.png)
+![The Lite panel](docs/7-free-panel.png)
 
-## In the full version: KeyDeck Pro
-These four tools are in KeyDeck Pro. In the free panel their buttons are visible with a lock.
+## In the full version: KeyDeck
+These four tools are in the full KeyDeck. In the Lite panel their buttons are visible with a lock.
 
 ### Batch rename with VRChat presets
 Find and replace, prefix, suffix, one style for left and right names. Convert common viseme and
@@ -61,17 +63,16 @@ Python packages.
 
 ### Good to know
 - Folders are kept in the .blend file. Without the add-on your shape keys work as before.
-- Free and Pro have different add-on ids. Disable the free add-on before you enable Pro. Both
-  cannot be enabled together. Folders and ticks stay in the file.
+- Remove KeyDeck Lite before you install KeyDeck. Both cannot be enabled together. Folders and ticks stay in the file.
 
 ## FAQ
-**Does it change my keys?** No. The free tools only sort, search and tick.
+**Does it change my keys?** No. The Lite tools only sort, search and tick.
 
 **Is it for VRChat only?** No. Any mesh with shape keys.
 
 **Where do I report a bug?** The Report a bug button in the panel, or support@mendboxstudio.com.
 
-> **Full version: [KeyDeck Pro on Superhive](https://superhivemarket.com/products/keydeck)** adds batch rename, mirror, left/right split and transfer. [About both editions](https://mendboxstudio.com/addons/keydeck)
+> **Full version: [KeyDeck on Superhive](https://superhivemarket.com/products/keydeck)** adds batch rename, mirror, left/right split and transfer. [About both editions](https://mendboxstudio.com/addons/keydeck)
 
 ## Licence
 GPL-3.0-or-later. Support: support@mendboxstudio.com
